@@ -1,0 +1,96 @@
+========================================================================
+OMEGA-TURBO PHYSICAL HARDWARE RUN #2: MACBOOK AIR APPLE SILICON M2 (a64macos)
+Host: Darwin Macbook.local 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:18:43 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8112 arm64
+Chip: Apple M2
+Binary: Mach-O 64-bit arm64 (133200 bytes)
+Binary SHA-256: 411dd42ad0ddbf3322ba26ac2f010108ceed6cc5f3bfe213d70b6bc0d2c24467
+========================================================================
+=== MACOS AUTO ===
+========================================================================
+OMEGA-TURBO v1.0.0 — Universal Silicon Accelerator & Power-Bill Crusher
+Pure Seeded Omega (om2) | Zero CUDA | Zero ROCm | Zero oneAPI | Zero Py
+========================================================================
+PROBE_MODE=MEASURED_ON_THIS_HOST (read-only /sys + stat discovery; no GPU opened)
+HOST_CPU=ARM64 Apple Silicon (macOS Mach-O)
+
+[1] SILICON & DEVICE TOPOLOGY DISCOVERY (READ-ONLY)
+  PCI_NVIDIA (0x10de)        : count=0
+  PCI_AMD    (0x1002)        : count=0
+  PCI_INTEL  (0x8086)        : count=0
+  PCI_QUALCOMM (0x17cb/5143) : count=0
+  DEV /dev/aien-gpu          : ABSENT
+  DEV /dev/nvidia0           : ABSENT
+  DEV /dev/kfd               : ABSENT
+  DEV /dev/dri/renderD128    : ABSENT
+  DEV /dev/kgsl-3d0          : ABSENT
+
+[2] LIVE POWER & THERMAL SENSORS
+  THERMAL_SENSORS : UNAVAILABLE
+  POWER_SENSOR    : UNAVAILABLE (no hwmon power*_input or RAPL powercap exposed; never faked)
+  PROCESS_VmHWM   : UNAVAILABLE (/proc/self/status absent on this OS)
+
+[3] ZERO-MIDDLEWARE NATIVE ACCELERATION ROUTES
+  ACTIVE_ROUTE    : Universal CPU -> Native Seeded-Omega ARM64/x86_64 + Offline 4-Vendor Emission
+  Route[NVIDIA]   : Zero-CUDA Direct SM121 SASS (16B insn stream, /dev/aien-gpu)
+  Route[AMD]      : Zero-ROCm Direct-KFD HSACO ELF64 (EM_AMDGPU=224, OSABI=64) + 64B AQL
+  Route[Intel]    : Zero-oneAPI Direct-Xe CCS Batch (COMPUTE_WALKER 0x72080026)
+  Route[Qualcomm] : Zero-Driver-Bloat SPIRV_VK (0x07230203 GLCompute) + NEON SDOT
+
+[4] 4-VENDOR ARTIFACT EMISSION, VALIDATION & SHA-256 SELF-CHECK
+  [1/5] NVIDIA   SM121_RAW      : VALID bytes=64 sha256=2c69a31b601d6ca8fc57548c66eacff0ced4a68b5e6666e1f565bf48bb38cdd9 | STATUS=EMITTED_AND_VALIDATED_OFFLINE (BLOCKED_HARDWARE: attach target card to qualify silicon)
+  [2/5] AMD      AMDGPU_HSACO   : VALID bytes=600 sha256=e758238639b96d9a6225df822b522fda796ced8608fdb5b0c31cac5a8224c2f3 | STATUS=EMITTED_AND_VALIDATED_OFFLINE (BLOCKED_HARDWARE: attach target card to qualify silicon)
+  [3/5] AMD      KFD_AQL_PACKET : VALID bytes=64 sha256=dd8f2a97cbe0904613329fe8f62cfa16411980d7ee0787efcd4519d68477b723 | STATUS=EMITTED_AND_VALIDATED_OFFLINE (BLOCKED_HARDWARE: attach target card to qualify silicon)
+  [4/5] Intel    XE3_BATCH      : VALID bytes=320 sha256=047d5d89c314165bfe210bf30cf5ad20110f3cafcdf30bfe3c3b47a325147409 | STATUS=EMITTED_AND_VALIDATED_OFFLINE (BLOCKED_HARDWARE: attach target card to qualify silicon)
+  [5/5] Qualcomm SPIRV_VK       : VALID bytes=772 sha256=966bb21c137328bb5ec80004903a0c5b3779900919278787ecdd9122f5038ccd | STATUS=EMITTED_AND_VALIDATED_OFFLINE (BLOCKED_HARDWARE: attach target card to qualify silicon)
+
+SUMMARY=5/5_VENDOR_ARTIFACTS_VALIDATED_OFFLINE ZERO_MIDDLEWARE_READY=YES
+=== MACOS VERIFY ===
+========================================================================
+OMEGA-TURBO VERIFY — 16-Vector Positive, Negative & CWE Security Suite
+========================================================================
+[01/16] POS  SM121_RAW emit+validate (64B, 4 insns, EXIT 0x94d)     : PASS
+[02/16] POS  AMDGPU_HSACO emit+validate (gfx942 ELF64 EM_AMDGPU=224): PASS
+[03/16] POS  AMD KFD_AQL_PACKET emit+validate (64B HSA dispatch)    : PASS
+[04/16] POS  XE3_BATCH emit+validate (320B, COMPUTE_WALKER+BB_END)  : PASS
+[05/16] POS  SPIRV_VK emit+validate (0x07230203 Vulkan 1.3 Compute) : PASS
+[06/16] POS  SHA-256 FIPS 180-4 KAT ('abc' == ba7816bf...15ad)      : PASS
+[07/16] POS  Zero-Weight-RAM PE codegen (0 weight RAM, valid .om)   : PASS
+[08/16] NEG  Corrupted SPIR-V magic (0x07230200) refused            : PASS
+[09/16] NEG  Corrupted HSACO e_machine (224 -> 62) refused          : PASS
+[10/16] NEG  Corrupted KFD AQL packet type / grid<wg refused        : PASS
+[11/16] NEG  Corrupted Xe3 MI_BATCH_BUFFER_END refused              : PASS
+[12/16] NEG  Corrupted SM121 alignment (63B != 16B*k) refused       : PASS
+[13/16] NEG  Watt-Cap CBF overshoot injection refused               : PASS
+[14/16] NEG  1-bit receipt tamper caught by SHA-256                 : PASS
+[15/16] NEG  CWE-22 path traversal + CWE-190 overflow refused       : PASS
+[16/16] NEG  CWE-20/125 truncated SPIR-V (12B) & HSACO (32B) refused: PASS
+
+VERIFY_VERDICT=PASS passed=16/16 failed=0
+=== MACOS POWER-BENCH 2000 ===
+========================================================================
+OMEGA-TURBO POWER-BENCH — 3-Stage Efficiency & Energy-Ratio Benchmark
+Workload: 300x64 int32 tensor scoring + ReLU + FIPS 180-4 SHA-256
+========================================================================
+STEPS_N=2000 MACS_PER_FULL_STEP=19200 DELTA_ROWS=3 (1.00%) MEMO_UNIQUE_TEMPLATES=16
+STAGE_1 OMEGA_FULL       : wall_us=66573 eff_ops_per_sec=576810418 active_ms_per_1M_macs=1.73 proxy_mJ_per_1M_macs=26.00
+STAGE_2 OMEGA_DELTA_1PCT : wall_us=967 eff_ops_per_sec=39710444674 active_ms_per_1M_macs=0.02 proxy_mJ_per_1M_macs=0.37
+STAGE_3 OMEGA_MEMO       : wall_us=569 eff_ops_per_sec=67486818980 active_ms_per_1M_macs=0.01 proxy_mJ_per_1M_macs=0.22
+digest=e843e16f3f4c750e7b0d2b3fb7088cbc1d149185dc0fcfc2b73a13e3db228970
+PARITY_CHECK=BIT_EXACT (Stage 1 FULL == Stage 2 DELTA_1PCT)
+SPEEDUP_DELTA_VS_FULL=68.84x
+SPEEDUP_MEMO_VS_FULL=117.00x
+MEMO_CACHE_HITS=1984/2000
+ENERGY_MODEL=ACTIVE_TIME_PROXY_15W_NO_WALL_METER (active_cpu_s * 15W; wall-meter absent)
+  PROCESS_VmHWM   : UNAVAILABLE (/proc/self/status absent on this OS)
+=== MACOS WATT-CAP 65000 ===
+========================================================================
+OMEGA-TURBO WATT-CAP — Deterministic CBF Power-Floor Governor
+========================================================================
+BUDGET_MW=65000 TICKS=10000 GRID_SWINGS=NORMAL+50PCT_DROP+BROWNOUT+70PCT_DROP+RECOVERY
+RESULT=PASS CEILING_VIOLATIONS=0 MAX_DRAW_MW=65000 MIN_EFF_CAP_MW=19500 CLAMPS_APPLIED=6338 WORK_UNITS=5653530
+TRACE_SHA256=b48bc41d4cdf971cbd3bc507c1480465b83f4dafb02cc05b4461c5c282574c3d
+=== MACOS CLI CWE-190 NEGATIVE CHECK (watt-cap -500) ===
+MACOS_CLI_CWE190_NEG exit=2 msg=REFUSE CWE-190: watt-cap budget_mw must be integer in 1..100000000
+=== MACOS ZERO-WEIGHT-RAM PE JIT PIPELINE (emit pe -> omc a64macos -> codesign -> run) ===
+MACOS_PE_COMPILE_US=26236 bin_bytes=51152 WEIGHT_RAM_BYTES=0
+PE_RESULT 57915 e843e16f3f4c750e7b0d2b3fb7088cbc1d149185dc0fcfc2b73a13e3db228970

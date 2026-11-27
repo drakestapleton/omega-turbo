@@ -1,0 +1,184 @@
+========================================================================
+OMEGA-TURBO FULL BENCHMARK & VERIFICATION HARNESS
+Host: Linux spark-b87b 7.0.0-1019-nvidia #19~24.04.2-Ubuntu SMP PREEMPT_DYNAMIC Sun Sep  6 18:35:11 UTC 2 aarch64 aarch64 aarch64 GNU/Linux
+Pinned CPU: 5 | Steps N=2000
+Compiler: /home/drakestapleton/canon/omega-mv/seed/out/omc
+Compiler SHA-256: 28fca13d44054e26f78c33d1753fd5c005d08e9144d95985c90bd75b60885072
+========================================================================
+
+=== [1] REPRODUCIBLE MULTI-ARCH BUILD (a64linux + x86linux FROM ONE .om) ===
+REPRODUCIBLE_BUILD_A64LINUX=BIT_EXACT_MATCH bytes=111104 sha256=fa314247f4be32d8369142cfccdddd31e87f68b57420c678aae41b55092d88d2
+REPRODUCIBLE_BUILD_X86LINUX=BIT_EXACT_MATCH bytes=847526 sha256=e9d5630d2d571e8f2f094e28ea6771650827667a8a64e91eea82008f1b783f64
+/home/drakestapleton/omega-bench-spark/omega-turbo/bin/omega-turbo:        ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, no section header
+/home/drakestapleton/omega-bench-spark/omega-turbo/bin/omega-turbo-x86_64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, no section header
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Entry point address:               0x4cee71
+
+=== [2] LIVE HOST DISCOVERY (READ-ONLY /sys + stat; NO GPU OPENED) ===
+========================================================================
+OMEGA-TURBO v1.0.0 — Universal Silicon Accelerator & Power-Bill Crusher
+Pure Seeded Omega (om2) | Zero CUDA | Zero ROCm | Zero oneAPI | Zero Py
+========================================================================
+PROBE_MODE=MEASURED_ON_THIS_HOST (read-only /sys + stat discovery; no GPU opened)
+HOST_CPU=ARM64 Cortex-X925 (Grace/GB10, NEON-SDOT+SVE2+BF16+I8MM)
+
+[1] SILICON & DEVICE TOPOLOGY DISCOVERY (READ-ONLY)
+  PCI_NVIDIA (0x10de)        : count=1 last_device_id=0x2e12
+  PCI_AMD    (0x1002)        : count=0
+  PCI_INTEL  (0x8086)        : count=0
+  PCI_QUALCOMM (0x17cb/5143) : count=0
+  DEV /dev/aien-gpu          : ABSENT
+  DEV /dev/nvidia0           : ABSENT
+  DEV /dev/kfd               : ABSENT
+  DEV /dev/dri/renderD128    : ABSENT
+  DEV /dev/kgsl-3d0          : ABSENT
+
+[2] LIVE POWER & THERMAL SENSORS
+  THERMAL_SENSORS : MEASURED count=3 max_temp=53.0 C
+  POWER_SENSOR    : UNAVAILABLE (no hwmon power*_input or RAPL powercap exposed; never faked)
+  PROCESS_VmHWM   : 136 KiB
+
+[3] ZERO-MIDDLEWARE NATIVE ACCELERATION ROUTES
+  ACTIVE_ROUTE    : NVIDIA -> Zero-CUDA SM121_RAW via /dev/aien-gpu (no libcuda/cudart/cuBLAS)
+  Route[NVIDIA]   : Zero-CUDA Direct SM121 SASS (16B insn stream, /dev/aien-gpu)
+  Route[AMD]      : Zero-ROCm Direct-KFD HSACO ELF64 (EM_AMDGPU=224, OSABI=64) + 64B AQL
+  Route[Intel]    : Zero-oneAPI Direct-Xe CCS Batch (COMPUTE_WALKER 0x72080026)
+  Route[Qualcomm] : Zero-Driver-Bloat SPIRV_VK (0x07230203 GLCompute) + NEON SDOT
+
+[4] 4-VENDOR ARTIFACT EMISSION, VALIDATION & SHA-256 SELF-CHECK
+  [1/5] NVIDIA   SM121_RAW      : VALID bytes=64 sha256=2c69a31b601d6ca8fc57548c66eacff0ced4a68b5e6666e1f565bf48bb38cdd9 | STATUS=PCI_DETECTED_ON_HOST (read-only discovery; artifact EMITTED_AND_VALIDATED_OFFLINE)
+  [2/5] AMD      AMDGPU_HSACO   : VALID bytes=600 sha256=e758238639b96d9a6225df822b522fda796ced8608fdb5b0c31cac5a8224c2f3 | STATUS=EMITTED_AND_VALIDATED_OFFLINE (BLOCKED_HARDWARE: attach target card to qualify silicon)
+  [3/5] AMD      KFD_AQL_PACKET : VALID bytes=64 sha256=dd8f2a97cbe0904613329fe8f62cfa16411980d7ee0787efcd4519d68477b723 | STATUS=EMITTED_AND_VALIDATED_OFFLINE (BLOCKED_HARDWARE: attach target card to qualify silicon)
+  [4/5] Intel    XE3_BATCH      : VALID bytes=320 sha256=047d5d89c314165bfe210bf30cf5ad20110f3cafcdf30bfe3c3b47a325147409 | STATUS=EMITTED_AND_VALIDATED_OFFLINE (BLOCKED_HARDWARE: attach target card to qualify silicon)
+  [5/5] Qualcomm SPIRV_VK       : VALID bytes=772 sha256=966bb21c137328bb5ec80004903a0c5b3779900919278787ecdd9122f5038ccd | STATUS=EMITTED_AND_VALIDATED_OFFLINE (BLOCKED_HARDWARE: attach target card to qualify silicon)
+
+SUMMARY=5/5_VENDOR_ARTIFACTS_VALIDATED_OFFLINE ZERO_MIDDLEWARE_READY=YES
+
+=== [3] SYNTHETIC --root FIXTURES (AMD MI300X, Intel Xe3, Qualcomm Adreno) ===
+--- SYNTHETIC_ROOT_PROBE: AMD MI300X ---
+PROBE_MODE=SYNTHETIC_ROOT_PROBE root=/tmp/ot-fix-IKJ4wC/amd
+HONESTY_NOTICE=SYNTHETIC_ROOT_PROBE is fixture verification only, NEVER PHYSICAL_HARDWARE
+HOST_CPU=x86_64 (64-bit x86)
+  PCI_AMD    (0x1002)        : count=1 last_device_id=0x74a1
+  DEV /dev/kfd               : PRESENT
+  THERMAL_SENSORS : MEASURED count=1 max_temp=62.0 C
+  POWER_SENSOR    : MEASURED_UW=325000000 (325.00 W)
+  ACTIVE_ROUTE    : AMD -> Zero-ROCm Direct-KFD AMDGPU_HSACO + AQL (no ROCm/libhip)
+  [2/5] AMD      AMDGPU_HSACO   : VALID bytes=600 sha256=e758238639b96d9a6225df822b522fda796ced8608fdb5b0c31cac5a8224c2f3 | STATUS=SYNTHETIC_ROOT_PROBE (EMITTED_AND_VALIDATED_OFFLINE; BLOCKED_HARDWARE: not physical silicon)
+  [3/5] AMD      KFD_AQL_PACKET : VALID bytes=64 sha256=dd8f2a97cbe0904613329fe8f62cfa16411980d7ee0787efcd4519d68477b723 | STATUS=SYNTHETIC_ROOT_PROBE (EMITTED_AND_VALIDATED_OFFLINE; BLOCKED_HARDWARE: not physical silicon)
+--- SYNTHETIC_ROOT_PROBE: INTEL XE3 PANTHER LAKE ---
+PROBE_MODE=SYNTHETIC_ROOT_PROBE root=/tmp/ot-fix-IKJ4wC/intel
+HONESTY_NOTICE=SYNTHETIC_ROOT_PROBE is fixture verification only, NEVER PHYSICAL_HARDWARE
+HOST_CPU=x86_64 (64-bit x86)
+  PCI_INTEL  (0x8086)        : count=1 last_device_id=0xb080
+  DEV /dev/dri/renderD128    : PRESENT
+  THERMAL_SENSORS : MEASURED count=1 max_temp=48.5 C
+  POWER_SENSOR    : MEASURED_UW=28000000 (28.00 W)
+  ACTIVE_ROUTE    : Intel -> Zero-oneAPI Direct-Xe CCS XE3_BATCH (no oneAPI/Level-Zero)
+  [4/5] Intel    XE3_BATCH      : VALID bytes=320 sha256=047d5d89c314165bfe210bf30cf5ad20110f3cafcdf30bfe3c3b47a325147409 | STATUS=SYNTHETIC_ROOT_PROBE (EMITTED_AND_VALIDATED_OFFLINE; BLOCKED_HARDWARE: not physical silicon)
+--- SYNTHETIC_ROOT_PROBE: QUALCOMM SNAPDRAGON/ADRENO ---
+PROBE_MODE=SYNTHETIC_ROOT_PROBE root=/tmp/ot-fix-IKJ4wC/qcom
+HONESTY_NOTICE=SYNTHETIC_ROOT_PROBE is fixture verification only, NEVER PHYSICAL_HARDWARE
+HOST_CPU=ARM64 Qualcomm Oryon/Snapdragon
+  PCI_QUALCOMM (0x17cb/5143) : count=1 last_device_id=0x0100
+  DEV /dev/kgsl-3d0          : PRESENT
+  THERMAL_SENSORS : MEASURED count=1 max_temp=41.0 C
+  POWER_SENSOR    : MEASURED_UW=8500000 (8.50 W)
+  ACTIVE_ROUTE    : Qualcomm -> Zero-Driver-Bloat SPIRV_VK Vulkan 1.3 + NEON SDOT
+  Route[Qualcomm] : Zero-Driver-Bloat SPIRV_VK (0x07230203 GLCompute) + NEON SDOT
+  [5/5] Qualcomm SPIRV_VK       : VALID bytes=772 sha256=966bb21c137328bb5ec80004903a0c5b3779900919278787ecdd9122f5038ccd | STATUS=SYNTHETIC_ROOT_PROBE (EMITTED_AND_VALIDATED_OFFLINE; BLOCKED_HARDWARE: not physical silicon)
+
+=== [4] LIVE ZERO-WEIGHT-RAM SELF-EVOLVING COMPILER RACE (evolve 2000) ===
+========================================================================
+OMEGA-TURBO EVOLVE — Live Zero-Weight-RAM Self-Evolving Compiler Race
+Partial-Evaluates Quantized Weights Straight Into Native Machine Code!
+========================================================================
+STEPS_N=2000 MODEL=300x64_INT32 WEIGHTS_TOTAL=64
+PE_CODEGEN : src_bytes=7371 weights_pruned_zero=1 strength_reduced=1 baked_immediates=62 WEIGHT_RAM_BYTES=0
+OMC_COMPILER=/home/drakestapleton/canon/omega-mv/seed/out/omc
+CANDIDATE_A BASELINE_RAM_WEIGHTS   : wall_us=44758 weight_ram_B=256 parity=BIT_EXACT_SHA256
+CANDIDATE_B ZERO_WEIGHT_RAM_PE_JIT : wall_us=32231 compile_us=628 bin_bytes=8388 weight_ram_B=0 parity=BIT_EXACT_SHA256
+CANDIDATE_C DELTA_1PCT_ENGINE      : wall_us=683 weight_ram_B=256 parity=BIT_EXACT_SHA256
+CANDIDATE_D OMEGA_MEMO_DEDUP       : wall_us=384 weight_ram_B=256 parity=BIT_EXACT_SHA256
+CANDIDATE_E MUTANT_1BIT_CONTROL    : wall_us=32186 status=QUARANTINED_AND_REJECTED (1-bit mutant caught!)
+REF_SHA256=e843e16f3f4c750e7b0d2b3fb7088cbc1d149185dc0fcfc2b73a13e3db228970
+JIT_SHA256=e843e16f3f4c750e7b0d2b3fb7088cbc1d149185dc0fcfc2b73a13e3db228970
+MUT_SHA256=25623fee998780627b945df55d159317164b92f80ea56fa141077951604212ec
+
+HOT_SWAP_DECISION_COLD      : WINNER=CANDIDATE_B_ZERO_WEIGHT_RAM_PE_JIT speedup_vs_ram=1.38x
+HOT_SWAP_DECISION_STREAMING : WINNER=CANDIDATE_C_DELTA_1PCT speedup_vs_ram=65.53x
+HOT_SWAP_DECISION_DEDUP     : WINNER=CANDIDATE_D_OMEGA_MEMO speedup_vs_ram=116.55x
+EVOLVE_VERDICT=HOT_SWAP_VERIFIED valid_candidates=4/4 mutant_quarantined=1/1
+
+=== [5] 3-STAGE OMEGA POWER-BENCH (2000 STEPS) ===
+========================================================================
+OMEGA-TURBO POWER-BENCH — 3-Stage Efficiency & Energy-Ratio Benchmark
+Workload: 300x64 int32 tensor scoring + ReLU + FIPS 180-4 SHA-256
+========================================================================
+STEPS_N=2000 MACS_PER_FULL_STEP=19200 DELTA_ROWS=3 (1.00%) MEMO_UNIQUE_TEMPLATES=16
+STAGE_1 OMEGA_FULL       : wall_us=44661 eff_ops_per_sec=859810572 active_ms_per_1M_macs=1.16 proxy_mJ_per_1M_macs=17.44
+STAGE_2 OMEGA_DELTA_1PCT : wall_us=681 eff_ops_per_sec=56387665198 active_ms_per_1M_macs=0.01 proxy_mJ_per_1M_macs=0.26
+STAGE_3 OMEGA_MEMO       : wall_us=387 eff_ops_per_sec=99224806201 active_ms_per_1M_macs=0.01 proxy_mJ_per_1M_macs=0.15
+digest=e843e16f3f4c750e7b0d2b3fb7088cbc1d149185dc0fcfc2b73a13e3db228970
+PARITY_CHECK=BIT_EXACT (Stage 1 FULL == Stage 2 DELTA_1PCT)
+SPEEDUP_DELTA_VS_FULL=65.58x
+SPEEDUP_MEMO_VS_FULL=115.40x
+MEMO_CACHE_HITS=1984/2000
+ENERGY_MODEL=ACTIVE_TIME_PROXY_15W_NO_WALL_METER (active_cpu_s * 15W; wall-meter absent)
+  PROCESS_VmHWM   : 140 KiB
+
+=== [6] HEAD-TO-HEAD BENCHMARK: OMEGA vs C (gcc -O3) vs NODE.JS vs PYTHON 3 ===
+C_GCC_O3_BIN_BYTES=70960
+LANG=C_GCC_O3 steps=2000 wall_us=8898 eff_ops_per_sec=4315576534 active_ms_per_1M=0.23 proxy_mJ_per_1M=3.48 rss_kb=1352 digest=e843e16f3f4c750e7b0d2b3fb7088cbc1d149185dc0fcfc2b73a13e3db228970
+LANG=NODEJS steps=2000 wall_us=42676 eff_ops_per_sec=899803168 active_ms_per_1M=1.11 proxy_mJ_per_1M=16.67 rss_kb=57936 digest=e843e16f3f4c750e7b0d2b3fb7088cbc1d149185dc0fcfc2b73a13e3db228970
+LANG=PYTHON3 steps=2000 wall_us=3678383 eff_ops_per_sec=10439369 active_ms_per_1M=95.79 proxy_mJ_per_1M=1436.87 rss_kb=14752 digest=e843e16f3f4c750e7b0d2b3fb7088cbc1d149185dc0fcfc2b73a13e3db228970
+
+=== [7] WATT-CAP CBF GOVERNOR (10,000 GRID SWINGS) ===
+========================================================================
+OMEGA-TURBO WATT-CAP — Deterministic CBF Power-Floor Governor
+========================================================================
+BUDGET_MW=65000 TICKS=10000 GRID_SWINGS=NORMAL+50PCT_DROP+BROWNOUT+70PCT_DROP+RECOVERY
+RESULT=PASS CEILING_VIOLATIONS=0 MAX_DRAW_MW=65000 MIN_EFF_CAP_MW=19500 CLAMPS_APPLIED=6338 WORK_UNITS=5653530
+TRACE_SHA256=b48bc41d4cdf971cbd3bc507c1480465b83f4dafb02cc05b4461c5c282574c3d
+
+=== [8] 16-VECTOR BUILT-IN VERIFY + LIVE CLI CWE REFUSAL BATTERY ===
+========================================================================
+OMEGA-TURBO VERIFY — 16-Vector Positive, Negative & CWE Security Suite
+========================================================================
+[01/16] POS  SM121_RAW emit+validate (64B, 4 insns, EXIT 0x94d)     : PASS
+[02/16] POS  AMDGPU_HSACO emit+validate (gfx942 ELF64 EM_AMDGPU=224): PASS
+[03/16] POS  AMD KFD_AQL_PACKET emit+validate (64B HSA dispatch)    : PASS
+[04/16] POS  XE3_BATCH emit+validate (320B, COMPUTE_WALKER+BB_END)  : PASS
+[05/16] POS  SPIRV_VK emit+validate (0x07230203 Vulkan 1.3 Compute) : PASS
+[06/16] POS  SHA-256 FIPS 180-4 KAT ('abc' == ba7816bf...15ad)      : PASS
+[07/16] POS  Zero-Weight-RAM PE codegen (0 weight RAM, valid .om)   : PASS
+[08/16] NEG  Corrupted SPIR-V magic (0x07230200) refused            : PASS
+[09/16] NEG  Corrupted HSACO e_machine (224 -> 62) refused          : PASS
+[10/16] NEG  Corrupted KFD AQL packet type / grid<wg refused        : PASS
+[11/16] NEG  Corrupted Xe3 MI_BATCH_BUFFER_END refused              : PASS
+[12/16] NEG  Corrupted SM121 alignment (63B != 16B*k) refused       : PASS
+[13/16] NEG  Watt-Cap CBF overshoot injection refused               : PASS
+[14/16] NEG  1-bit receipt tamper caught by SHA-256                 : PASS
+[15/16] NEG  CWE-22 path traversal + CWE-190 overflow refused       : PASS
+[16/16] NEG  CWE-20/125 truncated SPIR-V (12B) & HSACO (32B) refused: PASS
+
+VERIFY_VERDICT=PASS passed=16/16 failed=0
+CLI_REFUSE_PASS CWE22_TRAV1 exit=2 msg=REFUSE CWE-22: path traversal, control char, empty, or oversized path rejected
+CLI_REFUSE_PASS CWE22_TRAV2 exit=2 msg=REFUSE CWE-22: path traversal, control char, empty, or oversized path rejected
+CLI_REFUSE_PASS CWE190_ZERO exit=2 msg=REFUSE CWE-190: watt-cap budget_mw must be integer in 1..100000000
+CLI_REFUSE_PASS CWE190_OVF exit=2 msg=REFUSE CWE-190: watt-cap budget_mw must be integer in 1..100000000
+CLI_REFUSE_PASS CWE190_NEG exit=2 msg=REFUSE CWE-190: watt-cap budget_mw must be integer in 1..100000000
+CLI_REFUSE_PASS CWE400_DOS exit=2 msg=REFUSE CWE-400: N must be integer in 1..100000
+
+=== [9] X86_64 CROSS-ARCH BINARY CHECK (EMULATED via qemu-x86_64) ===
+
+VERIFY_VERDICT=PASS passed=16/16 failed=0
+RESULT=PASS CEILING_VIOLATIONS=0 MAX_DRAW_MW=65000 MIN_EFF_CAP_MW=19500 CLAMPS_APPLIED=6338 WORK_UNITS=5653530
+TRACE_SHA256=b48bc41d4cdf971cbd3bc507c1480465b83f4dafb02cc05b4461c5c282574c3d
+digest=e843e16f3f4c750e7b0d2b3fb7088cbc1d149185dc0fcfc2b73a13e3db228970
+PARITY_CHECK=BIT_EXACT (Stage 1 FULL == Stage 2 DELTA_1PCT)
+
+BENCH_TURBO_ALL_PASS=YES
