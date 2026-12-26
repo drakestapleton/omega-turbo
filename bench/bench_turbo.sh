@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # bench/bench_turbo.sh: Full reproducible multi-arch, 4-vendor, Zero-Weight-RAM evolve,
 # CWE security refusal, and head-to-head Omega vs C/Node/Python benchmark on Spark CPU 5.
 set -euo pipefail

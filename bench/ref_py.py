@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Exact bit-for-bit reference implementation of omega-turbo 300x64 int32 + SHA-256 workload in Python 3
 import hashlib
 import re

@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # install.sh: Zero-sudo SHA-256-verified pure-Omega installer for omega-turbo.
 # Builds from pure seeded Omega source (src/omega_turbo.om) via omc or installs
 # a verified prebuilt binary into PREFIX/bin/omega-turbo (default: ~/.local).
